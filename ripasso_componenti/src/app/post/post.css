@@ -1,0 +1,97 @@
+.post-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border-left: 4px solid #007bff;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  border-left-color: #0056b3;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.post-title {
+  color: #2c3e50;
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+.post-badge {
+  background: #007bff;
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-left: 1rem;
+}
+
+.post-content {
+  color: #555;
+}
+
+.post-text {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.post-meta {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.char-count {
+  font-size: 0.85rem;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+/* Stile per post con testo lungo (più di 20 caratteri) */
+.post-card.texto-lungo {
+  border-left-color: #dc3545;
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+}
+
+.post-card.texto-lungo .post-badge {
+  background: #dc3545;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .post-card {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .post-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .post-badge {
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+  
+  .post-title {
+    font-size: 1.2rem;
+  }
+}

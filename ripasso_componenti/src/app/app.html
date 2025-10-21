@@ -1,4 +1,56 @@
-<p>app component</p>
-<app-componente1></app-componente1>
-<app-essercizio1></app-essercizio1><br>
+<h1>Componenti</h1>
+<h2>essercizio1</h2>
+<app-essercizio1></app-essercizio1>
+<br>
+
+<h2>essercizio2</h2>
 <app-essercizio2></app-essercizio2>
+<br>
+<h2>essercizio3</h2>
+<app-essercizio3></app-essercizio3>
+<h1>Comunicazione tra componenti</h1>
+<!--APP COMPONENT-->
+<div style="border:2px solid #222; padding:12px; margin:12px 0;">
+<h2 style="margin-top:0;">APP COMPONENT (genitore)</h2>
+<p>Messaggio che voglio inviare al figlio: <strong>{{ messaggio }}</strong></p>
+<!--Componente1-->
+<app-componente1 [testo]="messaggio"></app-componente1>
+</div>
+<h1>Riutilizzare un componente</h1>
+<app-post
+*ngFor="let p of posts"
+[titolo]="p.titolo"
+[testo]="p.testo">
+</app-post>
+<h1>essercizi</h1>
+<!-- Aggiungi questo codice DOPO "Riutilizzare un componente" -->
+
+<h2>Esercizi Componente Post</h2>
+
+<!-- Informazioni -->
+<div style="background: #f5f5f5; padding: 10px; margin: 10px 0; border-radius: 5px;">
+  <strong>Post totali:</strong> {{ posts.length }} | 
+  <strong>Post visualizzati:</strong> {{ numeroPostVisualizzati }}
+  <span *ngIf="posts.length > numeroPostVisualizzati" style="color: orange;">
+    ({{ posts.length - numeroPostVisualizzati }} nascosti - testo > 20 caratteri)
+  </span>
+</div>
+
+<!-- Esercizio 2: Messaggio nessun post -->
+<div *ngIf="postFiltrati.length === 0" style="background: #fff3cd; padding: 15px; border: 1px solid #ffeaa7; border-radius: 5px; text-align: center;">
+  <strong>Nessun post disponibile</strong>
+  <div *ngIf="posts.length > 0" style="margin-top: 5px;">
+    Tutti i post hanno più di 20 caratteri
+  </div>
+</div>
+
+<!-- Esercizio 1: Post filtrati -->
+<div *ngIf="postFiltrati.length > 0">
+  <h3>Post Visualizzati ({{ numeroPostVisualizzati }})</h3>
+  <app-post
+    *ngFor="let p of postFiltrati; let i = index"
+    [titolo]="p.titolo"
+    [testo]="p.testo"
+    [indice]="i">
+  </app-post>
+</div>
